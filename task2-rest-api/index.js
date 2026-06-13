@@ -14,11 +14,13 @@ app.get("/users", (req, res) => {
 
 app.get("/users/:id", (req, res) => {
   const user = users.find((u) => u.id === parseInt(req.params.id));
-  if (!user) return res.status(404).json({ massage: "User not found" });
+  if (!user) return res.status(404).json({ message: "User not found" });
   res.json(user);
 });
 
 app.post("/users", (req, res) => {
+  if (!req.body.name || !req.body.email) {return res.status(400).json({message: "Name and email are required" });
+  }
   const newUser = {
     id: users.length + 1,
     name: req.body.name,
@@ -27,20 +29,22 @@ app.post("/users", (req, res) => {
   users.push(newUser);
   res.status(201).json(newUser);
 });
-
 app.put("/users/:id", (req, res) => {
   const user = users.find((u) => u.id === parseInt(req.params.id));
-  if (!user) return res.status(404).json({ massage: "User not found" });
+  if (!user) return res.status(404).json({ message: "User not found" });
   user.name = req.body.name || user.name;
-  user.email = req.body.Email || user.Email;
-  res.json(users);
+  user.email = req.body.email || user.email;
+  res.json(user);
 });
 
 app.delete("/users/:id", (req, res) => {
+  const user = users.find(
+    (u) => u.id === parseInt(req.params.id));
+  if (!user) {return res.status(404).json({ message: "User not found" });
+  }
   users = users.filter((u) => u.id !== parseInt(req.params.id));
-  res.json({ massage: "User deleted successfully" });
+  res.json({message: "User deleted successfully" });
 });
-
 app.listen(PORT, () => {
   console.log(`Server is running on http://localhost:${PORT}`);
 });
