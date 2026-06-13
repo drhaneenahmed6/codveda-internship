@@ -4,8 +4,8 @@ const PORT = 3000;
 
 app.use(express.json());
 let users = [
-  { id: 1, name: "Haneen", Email: "drhaneenahmed6@gemail.com" },
-  { id: 2, name: "Ahmed", Email: "ahmed6@gemail.com" },
+  { id: 1, name: "Haneen", email: "drhaneenahmed6@gemail.com" },
+  { id: 2, name: "Ahmed", email: "ahmed6@gemail.com" },
 ];
 
 app.get("/users", (req, res) => {
@@ -32,7 +32,7 @@ app.put("/users/:id", (req, res) => {
   const user = users.find((u) => u.id === parseInt(req.params.id));
   if (!user) return res.status(404).json({ massage: "User not found" });
   user.name = req.body.name || user.name;
-  user.Email = req.body.Email || user.Email;
+  user.email = req.body.Email || user.Email;
   res.json(users);
 });
 
